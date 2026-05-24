@@ -1,0 +1,79 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: hify
+
+  # ── MySQL（业务数据）──────────────────────────────────────────────────────────
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:hify}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      pool-name: HifyMySQLPool
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 600000        # 10 min
+      max-lifetime: 1800000       # 30 min
+      connection-timeout: 30000   # 30 s
+
+  # ── Redis（缓存）─────────────────────────────────────────────────────────────
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          min-idle: 1
+          max-idle: 8
+          max-active: 8
+          max-wait: 3000ms
+
+# ── PostgreSQL + pgvector（仅存向量，knowledge 模块自行装配 DataSource Bean）──
+hify:
+  pgvector:
+    datasource:
+      url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DATABASE:hify}
+      username: ${POSTGRES_USERNAME:postgres}
+      password: ${POSTGRES_PASSWORD:}
+      hikari:
+        pool-name: HifyPgVectorPool
+        minimum-idle: 2
+        maximum-pool-size: 10
+
+# ── MyBatis-Plus ──────────────────────────────────────────────────────────────
+mybatis-plus:
+  # XML mapper 路径（如不使用 XML 可删除）
+  mapper-locations: classpath*:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    # SQL 日志输出到 SLF4J；调试时将 com.hify.**.mapper 日志级别改为 DEBUG 即可查看 SQL
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: AUTO
+      # 逻辑删除由 MybatisPlusConfig#mybatisPlusPropertiesCustomizer() 统一配置，此处不重复
+
+# ── Actuator ─────────────────────────────────────────────────────────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# ── 日志 ──────────────────────────────────────────────────────────────────────
+logging:
+  level:
+    root: info
+    com.hify: info
+    # 调试 SQL：将下面一行注释去掉
+    # com.hify: debug
