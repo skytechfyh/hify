@@ -1,0 +1,317 @@
+/**
+ * Hify Design System — Token Layer
+ * 风格参考：Linear × Supabase
+ * 原则：浅底主体 + 深色侧边栏 + 蓝紫主色 + 青色辅色
+ */
+
+:root {
+  /* ================================================================
+     PRIMARY — Indigo/Violet 蓝紫主色（科技感核心）
+     ================================================================ */
+  --color-primary-50:  #EEF2FF;
+  --color-primary-100: #E0E7FF;
+  --color-primary-200: #C7D2FE;
+  --color-primary-300: #A5B4FC;
+  --color-primary-400: #818CF8;
+  --color-primary-500: #6366F1;   /* ★ 主色 */
+  --color-primary-600: #4F46E5;   /* 悬停 */
+  --color-primary-700: #4338CA;   /* 按压 */
+  --color-primary-800: #3730A3;
+  --color-primary-900: #312E81;
+
+  --color-primary:       var(--color-primary-500);
+  --color-primary-hover: var(--color-primary-600);
+  --color-primary-press: var(--color-primary-700);
+  --color-primary-light: var(--color-primary-100);
+
+  /* ================================================================
+     SECONDARY — Cyan 青色辅色（数据指示 / 状态高亮）
+     ================================================================ */
+  --color-cyan-50:  #ECFEFF;
+  --color-cyan-100: #CFFAFE;
+  --color-cyan-200: #A5F3FC;
+  --color-cyan-300: #67E8F9;
+  --color-cyan-400: #22D3EE;
+  --color-cyan-500: #06B6D4;   /* ★ 辅色 */
+  --color-cyan-600: #0891B2;
+  --color-cyan-700: #0E7490;
+
+  --color-secondary:       var(--color-cyan-500);
+  --color-secondary-hover: var(--color-cyan-600);
+  --color-secondary-light: var(--color-cyan-100);
+
+  /* ================================================================
+     NEUTRAL — Slate 中性灰（背景 / 文字 / 边框基础）
+     ================================================================ */
+  --color-slate-50:  #F8FAFC;
+  --color-slate-100: #F1F5F9;
+  --color-slate-200: #E2E8F0;
+  --color-slate-300: #CBD5E1;
+  --color-slate-400: #94A3B8;
+  --color-slate-500: #64748B;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1E293B;
+  --color-slate-900: #0F172A;
+  --color-slate-950: #020617;
+
+  /* ================================================================
+     SEMANTIC — 语义色
+     ================================================================ */
+  --color-success:       #10B981;
+  --color-success-light: #D1FAE5;
+  --color-success-dark:  #059669;
+
+  --color-warning:       #F59E0B;
+  --color-warning-light: #FEF3C7;
+  --color-warning-dark:  #D97706;
+
+  --color-danger:        #EF4444;
+  --color-danger-light:  #FEE2E2;
+  --color-danger-dark:   #DC2626;
+
+  --color-info:          #06B6D4;
+  --color-info-light:    #CFFAFE;
+  --color-info-dark:     #0891B2;
+
+  /* ================================================================
+     BACKGROUND — 背景色阶（主内容区，浅色系）
+     ================================================================ */
+  --bg-app:      #F8FAFC;   /* 整体应用底色 */
+  --bg-surface:  #FFFFFF;   /* 卡片 / 面板 / 弹窗 */
+  --bg-elevated: #F1F5F9;   /* 表格行 hover / 输入框底色 / 斑马纹 */
+  --bg-overlay:  #E2E8F0;   /* 分隔条 / 骨架屏 */
+  --bg-mask:     rgba(15, 23, 42, 0.45);  /* 遮罩 */
+
+  /* ================================================================
+     SIDEBAR — 侧边栏深色背景
+     带细微紫色色温，与主色形成呼应
+     ================================================================ */
+  --color-bg-dark:         #0D0C14;   /* 接近纯黑，带极淡紫色调，用于侧边栏 */
+  --color-bg-secondary:    #F1F5F9;   /* 内容区底色，浅灰，与白色卡片形成层次 */
+  --bg-sidebar:            #13111C;   /* 侧边栏背景（旧，兼容保留） */
+  --bg-sidebar-hover:      rgba(255, 255, 255, 0.06);
+  --bg-sidebar-active:     rgba(99, 102, 241, 0.18);  /* 激活项：主色半透明 */
+  --bg-sidebar-active-bar: var(--color-primary);      /* 激活左侧指示条 */
+  --border-sidebar:        rgba(255, 255, 255, 0.07); /* 侧边栏内部分隔线 */
+
+  /* ================================================================
+     TEXT — 文字色阶
+     ================================================================ */
+  --text-primary:        #0F172A;               /* 标题 / 主要信息 */
+  --text-secondary:      #475569;               /* 说明文字 / 次级标签 */
+  --text-tertiary:       #94A3B8;               /* 占位符 / 辅助提示 */
+  --text-disabled:       #CBD5E1;               /* 禁用态 */
+  --text-inverse:        #FFFFFF;               /* 深色底上的文字 */
+  --text-sidebar:        rgba(255, 255, 255, 0.60);
+  --text-sidebar-active: #FFFFFF;
+  --text-link:           var(--color-primary);
+  --text-link-hover:     var(--color-primary-hover);
+  --text-code:           #7C3AED;               /* 行内代码 */
+
+  /* ================================================================
+     BORDER — 边框
+     ================================================================ */
+  --border-color:         #E2E8F0;
+  --border-color-strong:  #CBD5E1;
+  --border-color-focus:   var(--color-primary);
+
+  /* ================================================================
+     RADIUS — 圆角
+     ================================================================ */
+  --radius-xs:   2px;
+  --radius-sm:   4px;
+  --radius-md:   6px;    /* 按钮 / 输入框 默认 */
+  --radius-lg:   8px;    /* 卡片 */
+  --radius-xl:   12px;   /* 弹窗 / 大面板 */
+  --radius-2xl:  16px;
+  --radius-full: 9999px; /* 徽章 / 标签 */
+
+  /* ================================================================
+     SHADOW — 阴影（整体轻盈，不厚重）
+     ================================================================ */
+  --shadow-xs:    0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm:    0 1px 3px 0 rgba(0, 0, 0, 0.07),
+                  0 1px 2px -1px rgba(0, 0, 0, 0.05);
+  --shadow-md:    0 4px 6px -1px rgba(0, 0, 0, 0.07),
+                  0 2px 4px -2px rgba(0, 0, 0, 0.04);
+  --shadow-lg:    0 10px 15px -3px rgba(0, 0, 0, 0.07),
+                  0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --shadow-xl:    0 20px 25px -5px rgba(0, 0, 0, 0.08),
+                  0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  --shadow-card:  0 1px 3px rgba(0, 0, 0, 0.06),
+                  0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-focus: 0 0 0 3px rgba(99, 102, 241, 0.22);  /* 焦点光环 */
+  --shadow-glow:  0 0 24px rgba(99, 102, 241, 0.18);   /* 主色辉光，科技感点缀 */
+  --shadow-glow-cyan: 0 0 20px rgba(6, 182, 212, 0.20); /* 青色辉光 */
+
+  /* ================================================================
+     TRANSITION — 过渡动效
+     ================================================================ */
+  --transition-fast:   150ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow:   300ms ease;
+  --transition-spring: 200ms cubic-bezier(0.34, 1.56, 0.64, 1); /* 弹入 */
+  --transition-smooth: 250ms cubic-bezier(0.4, 0, 0.2, 1);      /* 平滑 */
+  --transition-fade:   200ms cubic-bezier(0.0, 0, 0.2, 1);      /* 淡出 */
+
+  /* ================================================================
+     TYPOGRAPHY — 字体
+     ================================================================ */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+               'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SF Mono',
+               Menlo, Monaco, Consolas, monospace;
+
+  --text-xs:   11px;
+  --text-sm:   12px;
+  --text-base: 14px;
+  --text-md:   15px;
+  --text-lg:   16px;
+  --text-xl:   18px;
+  --text-2xl:  20px;
+  --text-3xl:  24px;
+  --text-4xl:  30px;
+
+  --font-normal:   400;
+  --font-medium:   500;
+  --font-semibold: 600;
+  --font-bold:     700;
+
+  --leading-tight:   1.25;
+  --leading-snug:    1.375;
+  --leading-normal:  1.5;
+  --leading-relaxed: 1.625;
+
+  /* ================================================================
+     SPACING — 间距（4px 基准）
+     ================================================================ */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ================================================================
+     LAYOUT — 布局尺寸
+     ================================================================ */
+  --sidebar-width:       220px;
+  --sidebar-width-collapse: 64px;
+  --header-height:       56px;
+  --content-max-width:   1200px;
+
+  /* ================================================================
+     GRADIENT — 渐变（品牌感点缀）
+     ================================================================ */
+  --gradient-primary:    linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  --gradient-secondary:  linear-gradient(135deg, #06B6D4 0%, #6366F1 100%);
+  --gradient-sidebar:    linear-gradient(180deg, #13111C 0%, #0F0E18 100%);
+  --gradient-glow:       radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 70%);
+
+  /* ================================================================
+     ELEMENT PLUS — 全局变量覆盖
+     ================================================================ */
+  --el-color-primary:           #6366F1;
+  --el-color-primary-light-3:   #A5B4FC;
+  --el-color-primary-light-5:   #C7D2FE;
+  --el-color-primary-light-7:   #E0E7FF;
+  --el-color-primary-light-8:   #EEF2FF;
+  --el-color-primary-light-9:   #F5F3FF;
+  --el-color-primary-dark-2:    #4F46E5;
+
+  --el-color-success:           #10B981;
+  --el-color-success-light-3:   #6EE7B7;
+  --el-color-success-light-5:   #A7F3D0;
+  --el-color-success-light-7:   #D1FAE5;
+  --el-color-success-light-9:   #ECFDF5;
+  --el-color-success-dark-2:    #059669;
+
+  --el-color-warning:           #F59E0B;
+  --el-color-warning-light-3:   #FCD34D;
+  --el-color-warning-light-5:   #FDE68A;
+  --el-color-warning-light-7:   #FEF3C7;
+  --el-color-warning-light-9:   #FFFBEB;
+  --el-color-warning-dark-2:    #D97706;
+
+  --el-color-danger:            #EF4444;
+  --el-color-danger-light-3:    #FCA5A5;
+  --el-color-danger-light-5:    #FECACA;
+  --el-color-danger-light-7:    #FEE2E2;
+  --el-color-danger-light-9:    #FEF2F2;
+  --el-color-danger-dark-2:     #DC2626;
+
+  --el-color-info:              #94A3B8;
+  --el-color-info-light-3:      #CBD5E1;
+  --el-color-info-light-5:      #E2E8F0;
+  --el-color-info-light-7:      #F1F5F9;
+  --el-color-info-light-9:      #F8FAFC;
+  --el-color-info-dark-2:       #64748B;
+
+  --el-bg-color:                #FFFFFF;
+  --el-bg-color-page:           #F8FAFC;
+  --el-bg-color-overlay:        #FFFFFF;
+
+  --el-text-color-primary:      #0F172A;
+  --el-text-color-regular:      #475569;
+  --el-text-color-secondary:    #94A3B8;
+  --el-text-color-placeholder:  #94A3B8;
+  --el-text-color-disabled:     #CBD5E1;
+
+  --el-border-color:            #E2E8F0;
+  --el-border-color-light:      #E2E8F0;
+  --el-border-color-lighter:    #F1F5F9;
+  --el-border-color-extra-light:#F8FAFC;
+  --el-border-color-dark:       #CBD5E1;
+  --el-border-color-darker:     #94A3B8;
+
+  --el-border-radius-base:      6px;
+  --el-border-radius-small:     4px;
+  --el-border-radius-round:     9999px;
+  --el-border-radius-circle:    50%;
+
+  --el-box-shadow:              0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.04);
+  --el-box-shadow-light:        0 1px 3px 0 rgba(0,0,0,0.07), 0 1px 2px -1px rgba(0,0,0,0.05);
+  --el-box-shadow-lighter:      0 1px 2px 0 rgba(0,0,0,0.05);
+  --el-box-shadow-dark:         0 10px 15px -3px rgba(0,0,0,0.07), 0 4px 6px -4px rgba(0,0,0,0.04);
+
+  --el-transition-duration:     200ms;
+  --el-transition-duration-fast: 150ms;
+  --el-transition-all:          all 200ms ease;
+
+  --el-fill-color:              #F1F5F9;
+  --el-fill-color-light:        #F1F5F9;
+  --el-fill-color-lighter:      #F8FAFC;
+  --el-fill-color-extra-light:  #F8FAFC;
+  --el-fill-color-blank:        #FFFFFF;
+  --el-fill-color-dark:         #E2E8F0;
+  --el-fill-color-darker:       #CBD5E1;
+
+  --el-font-size-extra-large:   18px;
+  --el-font-size-large:         16px;
+  --el-font-size-medium:        14px;
+  --el-font-size-base:          14px;
+  --el-font-size-small:         13px;
+  --el-font-size-extra-small:   12px;
+
+  --el-font-weight-primary:     500;
+
+  --el-disabled-bg-color:       #F8FAFC;
+  --el-disabled-text-color:     #CBD5E1;
+  --el-disabled-border-color:   #E2E8F0;
+
+  --el-overlay-color:           rgba(15, 23, 42, 0.45);
+  --el-overlay-color-light:     rgba(15, 23, 42, 0.25);
+  --el-overlay-color-lighter:   rgba(15, 23, 42, 0.12);
+
+  --el-mask-color:              rgba(15, 23, 42, 0.45);
+  --el-mask-color-extra-light:  rgba(15, 23, 42, 0.12);
+
+  --el-component-size-large:    40px;
+  --el-component-size:          36px;
+  --el-component-size-small:    28px;
+}

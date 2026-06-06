@@ -1,0 +1,466 @@
+/**
+ * Hify Design System — 全局基础样式
+ */
+
+/* ================================================================
+   RESET & BASE
+   ================================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--font-normal);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  background-color: var(--bg-app);
+}
+
+a {
+  color: var(--text-link);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--text-link-hover);
+}
+
+code, kbd, pre {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+code {
+  background-color: var(--color-primary-50);
+  color: var(--text-code);
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-primary-100);
+}
+
+/* ================================================================
+   SCROLLBAR — 统一轻量滚动条
+   ================================================================ */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-slate-300);
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-slate-400);
+}
+
+/* 侧边栏内的滚动条用深色风格 */
+.sidebar-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ================================================================
+   LAYOUT — 页面布局基础
+   ================================================================ */
+.hify-layout {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 侧边栏 */
+.hify-sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: var(--bg-sidebar);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 侧边栏顶部光晕装饰 */
+.hify-sidebar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 160px;
+  background: var(--gradient-glow);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Logo 区域 */
+.hify-logo {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-5);
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border-sidebar);
+}
+
+.hify-logo-text {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  background: var(--gradient-secondary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+.hify-logo-badge {
+  margin-left: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  background-color: rgba(99, 102, 241, 0.25);
+  color: var(--color-primary-300);
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  letter-spacing: 0.04em;
+}
+
+/* 主内容容器 */
+.hify-main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--bg-app);
+}
+
+/* Header */
+.hify-header {
+  height: var(--header-height);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-6);
+  background-color: var(--bg-surface);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-xs);
+  position: relative;
+  z-index: 10;
+}
+
+.hify-page-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+}
+
+/* 主内容区 */
+.hify-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-6);
+}
+
+/* ================================================================
+   SIDEBAR MENU — 菜单样式
+   ================================================================ */
+.hify-sidebar .el-menu {
+  border-right: none;
+  background-color: transparent;
+  padding: var(--space-3) var(--space-3);
+  flex: 1;
+  position: relative;
+  z-index: 1;
+
+  --el-menu-bg-color: transparent;
+  --el-menu-hover-bg-color: var(--bg-sidebar-hover);
+  --el-menu-text-color: var(--text-sidebar);
+  --el-menu-active-color: var(--text-sidebar-active);
+  --el-menu-item-height: 42px;
+  --el-menu-border-color: transparent;
+}
+
+.hify-sidebar .el-menu-item {
+  border-radius: var(--radius-md);
+  margin-bottom: 2px;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  transition: background-color var(--transition-fast),
+              color var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+  padding: 0 var(--space-3);
+}
+
+.hify-sidebar .el-menu-item:hover {
+  background-color: var(--bg-sidebar-hover);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hify-sidebar .el-menu-item.is-active {
+  background-color: var(--bg-sidebar-active);
+  color: var(--text-sidebar-active);
+}
+
+/* 激活项左侧指示条 */
+.hify-sidebar .el-menu-item.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 20px;
+  background: var(--gradient-primary);
+  border-radius: 0 var(--radius-full) var(--radius-full) 0;
+}
+
+.hify-sidebar .el-menu-item .el-icon {
+  font-size: 16px;
+  margin-right: var(--space-3);
+  opacity: 0.75;
+  transition: opacity var(--transition-fast);
+}
+
+.hify-sidebar .el-menu-item.is-active .el-icon,
+.hify-sidebar .el-menu-item:hover .el-icon {
+  opacity: 1;
+}
+
+/* ================================================================
+   PAGE CARD — 白色内容卡片
+   与 --color-bg-secondary 浅灰底色形成层次感
+   ================================================================ */
+
+/* 通用卡片：带内边距，适合表单/内容 */
+.page-card {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+  overflow: hidden;
+}
+
+/* 表格卡片：无内边距，表格撑满容器 */
+.page-card--table {
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+/* 表格在卡片内时取消自身的 shadow/border */
+.page-card--table .el-table,
+.page-card .el-table {
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+}
+
+/* 相邻卡片间距 */
+.page-card + .page-card,
+.page-card--table + .page-card,
+.page-card + .page-card--table {
+  margin-top: 16px;
+}
+
+/* ================================================================
+   UTILITY CLASSES — 常用工具类
+   ================================================================ */
+
+/* 页面容器（保留兼容） */
+.page-container {
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-6);
+}
+
+/* 工具栏（表格上方操作区） */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+  gap: var(--space-3);
+}
+
+.toolbar-left,
+.toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* 状态指示点 */
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-sm);
+}
+
+.status-dot::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+
+.status-dot.active::before  { background-color: var(--color-success); box-shadow: 0 0 0 2px var(--color-success-light); }
+.status-dot.warning::before { background-color: var(--color-warning); box-shadow: 0 0 0 2px var(--color-warning-light); }
+.status-dot.error::before   { background-color: var(--color-danger);  box-shadow: 0 0 0 2px var(--color-danger-light); }
+.status-dot.inactive::before { background-color: var(--color-slate-400); }
+
+/* 科技感数字/指标展示 */
+.metric-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.metric-label {
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+  font-weight: var(--font-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* 行内代码风格的 model 名称展示 */
+.model-name {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-code);
+  background-color: var(--color-primary-50);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-primary-100);
+  font-weight: var(--font-medium);
+}
+
+/* 品牌色渐变文字（用于标题点缀） */
+.text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-cyan {
+  background: var(--gradient-secondary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 卡片悬浮效果 */
+.card-hover {
+  transition: box-shadow var(--transition-normal), transform var(--transition-normal);
+}
+
+.card-hover:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* 分隔线 */
+.divider {
+  height: 1px;
+  background-color: var(--border-color);
+  margin: var(--space-4) 0;
+}
+
+/* 空状态区域 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16);
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+.empty-state .empty-icon {
+  font-size: 48px;
+  margin-bottom: var(--space-4);
+  opacity: 0.4;
+}
+
+.empty-state .empty-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-medium);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-2);
+}
+
+.empty-state .empty-desc {
+  font-size: var(--text-base);
+  color: var(--text-tertiary);
+  max-width: 360px;
+}
+
+/* ================================================================
+   ANIMATION — 动画关键帧
+   ================================================================ */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.2); }
+  50%       { box-shadow: 0 0 0 6px rgba(99, 102, 241, 0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 动画工具类 */
+.animate-fade-in       { animation: fade-in 200ms ease both; }
+.animate-slide-up      { animation: slide-up 250ms ease both; }
+.animate-slide-in-left { animation: slide-in-left 200ms ease both; }
+.animate-pulse-glow    { animation: pulse-glow 2s ease-in-out infinite; }

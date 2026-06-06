@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+
+    <!--
+        引入 Spring Boot 默认转换规则，提供 %clr（彩色）%wEx（精简堆栈）等扩展。
+        仅定义转换规则，不添加 Appender，不影响下方自定义配置。
+    -->
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+    <!--
+        ══════════════════════════════════════════════════════════════════
+        开发 / 测试环境（非 prod profile）：彩色控制台
+        格式：%d{HH:mm:ss} [%thread] [%X{traceId}] %-5level %logger{20} - %msg
+        ══════════════════════════════════════════════════════════════════
+    -->
+    <springProfile name="!prod">
+        <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+            <encoder>
+                <pattern>%clr(%d{HH:mm:ss}){faint} [%clr(%thread){magenta}] [%clr(%X{traceId}){yellow}] %clr(%-5level){highlight} %clr(%logger{20}){cyan} - %msg%n%wEx</pattern>
+                <charset>UTF-8</charset>
+            </encoder>
+        </appender>
+
+        <root level="INFO">
+            <appender-ref ref="CONSOLE"/>
+        </root>
+    </springProfile>
+
+    <!--
+        ══════════════════════════════════════════════════════════════════
+        生产环境（prod profile）：JSON 格式写文件，按天滚动，保留 30 天
+        LogstashEncoder 自动将 MDC（traceId 等）序列化进 JSON 字段。
+        ══════════════════════════════════════════════════════════════════
+    -->
+    <springProfile name="prod">
+        <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+            <file>./logs/hify.log</file>
+            <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+                <fileNamePattern>./logs/hify.%d{yyyy-MM-dd}.log</fileNamePattern>
+                <maxHistory>30</maxHistory>
+                <!-- 所有历史文件总大小上限，防止磁盘打满 -->
+                <totalSizeCap>5GB</totalSizeCap>
+            </rollingPolicy>
+            <encoder class="net.logstash.logback.encoder.LogstashEncoder">
+                <!-- 不采集调用者类/方法/行号，避免反射开销 -->
+                <includeCallerData>false</includeCallerData>
+            </encoder>
+        </appender>
+
+        <root level="INFO">
+            <appender-ref ref="FILE"/>
+        </root>
+    </springProfile>
+
+</configuration>

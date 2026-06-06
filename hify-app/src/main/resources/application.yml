@@ -60,6 +60,19 @@ mybatis-plus:
       id-type: AUTO
       # 逻辑删除由 MybatisPlusConfig#mybatisPlusPropertiesCustomizer() 统一配置，此处不重复
 
+# ── Resilience4j ─────────────────────────────────────────────────────────────
+resilience4j:
+  circuitbreaker:
+    configs:
+      llm-default:
+        slidingWindowType: COUNT_BASED
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 30s
+        permittedNumberOfCallsInHalfOpenState: 3
+        # 超时后自动尝试半开，不需要等下一次请求触发
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+
 # ── Actuator ─────────────────────────────────────────────────────────────────
 management:
   endpoints:

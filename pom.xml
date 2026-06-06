@@ -46,6 +46,8 @@
         <!-- 其他工具库 -->
         <pgvector.version>0.1.6</pgvector.version>
         <hutool.version>5.8.32</hutool.version>
+        <okhttp.version>4.12.0</okhttp.version>
+        <logstash-logback-encoder.version>8.0</logstash-logback-encoder.version>
     </properties>
 
     <dependencyManagement>
@@ -128,6 +130,20 @@
                 <groupId>cn.hutool</groupId>
                 <artifactId>hutool-all</artifactId>
                 <version>${hutool.version}</version>
+            </dependency>
+
+            <!-- ===== OkHttp（Spring Boot BOM 未完整管理独立 artifact） ===== -->
+            <dependency>
+                <groupId>com.squareup.okhttp3</groupId>
+                <artifactId>okhttp</artifactId>
+                <version>${okhttp.version}</version>
+            </dependency>
+
+            <!-- ===== Logstash Logback Encoder（生产 JSON 日志，Spring Boot BOM 未管理） ===== -->
+            <dependency>
+                <groupId>net.logstash.logback</groupId>
+                <artifactId>logstash-logback-encoder</artifactId>
+                <version>${logstash-logback-encoder.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
